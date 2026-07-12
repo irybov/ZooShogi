@@ -29,7 +29,7 @@ public class ZooShogi {
 		JPanel content = new JPanel();
 		//Buttons
 		JButton newGame = new JButton("START");
-		JToggleButton settings = new JToggleButton("GUI STYLE");
+		JToggleButton settings = new JToggleButton("GUI STYLE - Native");
 		JButton about = new JButton("ABOUT");
 		//Setup frame
 		launchScreen.setSize(300*k,300*k);
@@ -74,14 +74,16 @@ public class ZooShogi {
 				if (state == ItemEvent.SELECTED) {
 					try {
 						UIManager.setLookAndFeel(new NimbusLookAndFeel());
+						settings.setText("GUI STYLE - Nimbus");
 					}
 					catch (UnsupportedLookAndFeelException exc) {
 						exc.printStackTrace();
 					}
 				}
-				else {
+				else if (state == ItemEvent.DESELECTED)  {
 					try {
 						UIManager.setLookAndFeel(UIManager.getCrossPlatformLookAndFeelClassName());
+						settings.setText("GUI STYLE - Native");
 					}
 					catch (Exception exc) {
 						exc.printStackTrace();

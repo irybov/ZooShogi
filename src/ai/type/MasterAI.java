@@ -35,8 +35,7 @@ public class MasterAI extends AI{
 	}
 
 	// minimax with capture and check extensions
-	private int calculate(Turn turn, int depth, int alpha, int beta, boolean extend,
-			List<Node> legalMoves) {
+	private int calculate(Turn turn, int depth, int alpha, int beta, boolean extend, List<Node> legalMoves) {
 		
 		if(turn.equals(Turn.WHITE) && integrator.isLost(board)) {
 			legalMoves = null;

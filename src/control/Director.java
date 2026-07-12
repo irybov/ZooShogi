@@ -19,6 +19,7 @@ import ai.component.Node;
 import ai.type.AI;
 import ai.type.GreedyAI;
 import data.*;
+import oshi.SystemInfo;
 import sound.Sound;
 import ui.Gui;
 import utilpack.Copier;
@@ -273,11 +274,13 @@ public class Director{
 			}
 		}
 	}
+
 	
-	private final int cores = Runtime.getRuntime().availableProcessors();
+	private final int cores = new SystemInfo().getHardware().getProcessor().getPhysicalProcessorCount();
+//	private final int cores = Runtime.getRuntime().availableProcessors();
 	private final AIFactory factory = new AIFactory();
 	private final Generator generator = new Generator();	
-	private final ExecutorService es = Executors.newFixedThreadPool(cores);
+	private final ExecutorService es = Executors.newFixedThreadPool(cores < 2 ? cores : cores - 1);
 	public void compute() throws InterruptedException{
 
 		Clocks.setTurn(Turn.PAUSE);
