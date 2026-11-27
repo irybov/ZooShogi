@@ -11,14 +11,16 @@
     <fileSets>
         <fileSet>
             <directory>${project.basedir}/sound</directory>
+            <outputDirectory>/sound</outputDirectory>
         </fileSet>
        <fileSet>
             <directory>${project.basedir}/ui</directory>
+            <outputDirectory>/ui</outputDirectory>
         </fileSet>
     </fileSets>
     <files>
         <file>
-            <source> ${project.build.directory}/ZooShogi.jar</source>
+            <source>${project.build.directory}/ZooShogi.jar</source>
             <outputDirectory>/</outputDirectory>
 <!--             <destName>ZooShogi.jar</destName> -->
         </file>
@@ -27,7 +29,7 @@
             <outputDirectory>/</outputDirectory>
         </file> -->
         <file>
-            <source> ${project.build.directory}/README.txt</source>
+            <source>${project.build.directory}/README.txt</source>
             <outputDirectory>/</outputDirectory>
         </file>
        <file>

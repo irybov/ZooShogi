@@ -19,7 +19,7 @@ import ai.component.Node;
 import ai.type.AI;
 import ai.type.GreedyAI;
 import data.*;
-import oshi.SystemInfo;
+//import oshi.SystemInfo;
 import sound.Sound;
 import ui.Gui;
 import utilpack.Copier;
@@ -276,7 +276,8 @@ public class Director{
 	}
 
 	
-	private final int cores = new SystemInfo().getHardware().getProcessor().getPhysicalProcessorCount();
+//	private final int cores = new SystemInfo().getHardware().getProcessor().getPhysicalProcessorCount();
+	private final int cores = Math.max(1, getPhysicalCores() - 1);
 //	private final int cores = Runtime.getRuntime().availableProcessors();
 	private final AIFactory factory = new AIFactory();
 	private final Generator generator = new Generator();	
@@ -414,6 +415,34 @@ public class Director{
 			return game.get(hash)==3;
 		}
 		return false;
+	}
+	
+	private static int getPhysicalCores() {
+	    String os = System.getProperty("os.name", "").toLowerCase();
+	    try {
+	        ProcessBuilder pb;
+	        if (os.contains("win")) {
+	            pb = new ProcessBuilder("powershell", "-NoProfile", "-Command",
+	                "(Get-CimInstance Win32_Processor | Measure-Object -Property NumberOfCores -Sum).Sum");
+	        } else if (os.contains("mac")) {
+	            pb = new ProcessBuilder("sysctl", "-n", "hw.physicalcpu");
+	        } else {
+	            pb = new ProcessBuilder("sh", "-c", "lscpu -p=SOCKET,CORE | grep -v '^#' | sort -u | wc -l");
+	        }
+	        Process process = pb.start();
+	        try (var reader = new java.io.BufferedReader(
+	                new java.io.InputStreamReader(process.getInputStream()))) {
+	            String line = reader.readLine();
+	            if (line != null && !line.trim().isEmpty()) {
+	                int count = Integer.parseInt(line.trim());
+	                if (count > 0) {
+	                    return count;
+	                }
+	            }
+	        }
+	    } catch (Exception ignored) {
+	    }
+	    return Math.max(1, Runtime.getRuntime().availableProcessors() / 2);
 	}
 	
 	private final Sound sound = Sound.getInstance();
